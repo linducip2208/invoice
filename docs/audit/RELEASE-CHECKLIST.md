@@ -2,8 +2,14 @@
 
 ## Sudah hijau (bukti di TEST-EVIDENCE.md)
 
-- [x] 144 automated tests (513 assertions) + 84 E2E browser serial tanpa console
-  error (rerun penuh 2026-10-16 ronde 4, bukti di REDESIGN-TEST-RESULTS.md)
+- [x] 213 automated tests (792 assertions); build Vite hijau
+- [x] `composer audit` 0 advisory (semula 63 / 13 paket); `npm audit` 0; CI gate
+      `composer validate --strict` + audit
+- [x] APP_KEY bocor dirotasi, `invocely.zip`/dump SQL dihapus dari seluruh
+      history, `.gitignore` diperketat (SECURITY-INCIDENT-2026-11-29)
+- [x] Web Push lengkap (VAPID, job antrean, opt-in UI) — 11 test
+- [x] Scheduler `withoutOverlapping()`, pemasangan satu perintah
+      (`php artisan app:install`), symlink storage rusak diperbaiki
 - [x] Tabler 100% UI aktif; sidebar 44/44 route PASS; /docs akurat + quotations
 - [x] Quote approval 50/52 + E2E flows; isolasi tenant; webhook replay/amount/signature-code
 - [x] Backup + restore teruji; migrasi quote rollback/re-apply bersih; `npm audit` 0

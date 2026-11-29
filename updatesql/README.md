@@ -1,67 +1,68 @@
-# Invocely — SQL Dump
+# Deploy / Install (shared hosting & VPS)
 
-File: `invocely.sql` (atau `invocely.zip` versi terkompresi)
-Berisi: 72 tabel (schema + data) — siap import ke server lain.
+Dump SQL (`invocely.sql` / `invocely.zip`) **sengaja tidak disertakan** di repo:
+dump lama berisi data sesi/cache/audit dan kunci terenkripsi yang sudah tidak
+valid, sehingga berisiko (dan cepat basi terhadap migrasi baru). Schema + data
+demo dibangun ulang dari migrasi & seeder — selalu sinkron dengan kode.
 
-## Penting: cara import di cPanel / shared hosting
-
-Error `#1044 - Access denied` muncul kalau user DB **tidak punya hak `CREATE DATABASE`** (umum di shared hosting). Solusinya:
-
-### 1. Bikin database **manual** via cPanel dulu
-
-1. Login ke cPanel.
-2. Buka **MySQL Databases**.
-3. **Create New Database** → contoh nama: `cpses_xxx_invocely` (cPanel biasanya prefix otomatis).
-4. **Add User to Database** → kasih user dengan **All Privileges**.
-5. Catat: nama DB final, username, password.
-
-### 2. Import file `invocely.sql`
-
-**Via phpMyAdmin:**
-
-1. Buka phpMyAdmin → pilih database yang baru dibuat (jangan klik "Server", harus level database).
-2. Tab **Import** → pilih `invocely.sql` (atau `invocely.zip` — phpMyAdmin auto-extract).
-3. Klik **Go**. Tunggu sampai selesai.
-
-**Via SSH:**
+## VPS / hosting dengan SSH
 
 ```bash
-mysql -u USERNAME -p NAMA_DATABASE < invocely.sql
+composer install --no-dev --optimize-autoloader
+cp .env.example .env
+php artisan key:generate
+# isi DB_*, APP_URL, MAIL_*, LICENSE_* di .env
+php artisan migrate --force
+php artisan db:seed --force        # plans + templates; demo HANYA jika SEED_DEMO=true
+php artisan storage:link
+npm ci && npm run build            # atau unggah folder public/build
+php artisan config:cache && php artisan route:cache && php artisan view:cache
+php artisan pwa:vapid              # opsional: kunci Web Push
 ```
 
-### 3. Update `.env` di server
+Scheduler & queue (wajib untuk reminder, recurring, dan Web Push):
 
-```env
-DB_HOST=localhost
-DB_DATABASE=cpses_xxx_invocely
-DB_USERNAME=cpses_xxx_invocely_user
-DB_PASSWORD=password_yang_kamu_set
+```cron
+* * * * * cd /path/app && php artisan schedule:run >> /dev/null 2>&1
 ```
-
-Lalu:
 
 ```bash
-php artisan config:clear
-php artisan cache:clear
+php artisan queue:work --tries=3   # jalankan via supervisor/systemd
 ```
 
-## Login default setelah restore
+## cPanel / shared hosting (tanpa SSH)
 
-| Role | Email | Password |
-|---|---|---|
-| Superadmin | `superadmin@invocely.test` | `superadmin123` |
-| Demo Workspace Admin | `demo@invocely.test` | `password` |
+1. Buat database + user MySQL lewat menu **MySQL Databases** (All Privileges).
+2. Unggah project (tanpa `vendor/`, `node_modules/`, `.env`), arahkan document
+   root ke folder `public/`.
+3. Jika tersedia **Terminal** di cPanel:
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   cp .env.example .env && php artisan key:generate
+   php artisan migrate --force && php artisan db:seed --force
+   php artisan storage:link
+   ```
+4. Jika tidak ada Terminal: jalankan instalasi di lokal/VPS dengan database
+   yang sama, lalu ekspor **hanya schema + data yang dibutuhkan** (jangan
+   sertakan tabel `sessions`, `cache`, `jobs`, `failed_jobs`), impor via
+   phpMyAdmin. Jangan pernah menaruh file `.env` atau dump berisi data asli di
+   dalam repo.
 
-> ⚠️ **Wajib ganti password** setelah deploy production. Demo data juga sebaiknya dihapus via:
-> ```bash
-> php artisan migrate:fresh --seed
-> ```
-> (untuk dev/staging only — di production cukup hapus demo workspace via /admin)
+## Data demo
 
-## Detail dump
+- `SuperadminSeeder` + `DemoDataSeeder` hanya jalan di `local/development/testing`
+  atau bila `SEED_DEMO=true`.
+- Kredensial demo (ganti/hapus setelah deploy):
+  - `superadmin@invocely.test` / `superadmin123`
+  - `demo@invocely.test` / `password`
+- Produksi: `SEED_DEMO` kosong/false, `LICENSE_DEV_BYPASS=false`,
+  `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`.
 
-- **Source:** MySQL 8.4 (Laragon) · database `invocely`
-- **Charset:** `utf8mb4` / `utf8mb4_unicode_ci`
-- **Mode:** table-level statements (no `CREATE DATABASE`, no `USE`) — aman untuk shared hosting
-- **Includes:** schema, data, routines, triggers, events
-- **Generated:** 2026-05-09
+## Checklist keamanan setelah pasang
+
+- [ ] `APP_KEY` baru (jangan pakai key dari mesin lain)
+- [ ] `php artisan pwa:vapid` (kunci push per instalasi)
+- [ ] `php artisan storage:link`
+- [ ] Rotasi password superadmin/demo, hapus akun demo
+- [ ] Cron scheduler + queue worker aktif
+- [ ] Backup harian database + `storage/app`

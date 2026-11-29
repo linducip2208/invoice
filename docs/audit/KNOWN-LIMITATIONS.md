@@ -27,6 +27,22 @@ di sini, bukan diklaim lulus.
 - ~~Migrasi rollback tak teruji~~ → 5 migrasi quote rollback+re-apply bersih.
 - ~~CSRF tak terbukti~~ → curl 419 tanpa origin + E2E; Laravel 13 Sec-Fetch-Site didokumentasikan.
 
+## 0c. Ditutup dalam misi PWA + hardening (2026-11-29)
+
+- ~~PWA hanya terdaftar di shell app~~ → partial `<x-tabler.pwa />` di 4 layout.
+- ~~`start_url` `/` (landing publik)~~ → `/dashboard`.
+- ~~`theme_color` tidak konsisten (3 nilai)~~ → satu nilai `#6d4ae0`.
+- ~~`favicon.ico` 0 byte, didaftarkan di manifest~~ → ICO asli 16/32/48 (4.7 KB).
+- ~~Push handler SW tanpa pengirim~~ → server Web Push + VAPID + job antrean + UI opt-in.
+- ~~`composer audit` 63 advisory (termasuk critical CVE-2026-114509)~~ → **0 advisory**.
+- ~~`invocely.zip` + dump SQL berisi `.env`/APP_KEY di repo publik~~ → history dibersihkan
+  (50 commit), key dirotasi, dump dihapus, `.gitignore` diperketat. Bukti:
+  `docs/audit/SECURITY-INCIDENT-2026-11-29.md`.
+- ~~Storage symlink rusak (typo `invoecely`)~~ → junction diperbaiki + installer
+  mendeteksi link rusak.
+- ~~Scheduler tanpa `withoutOverlapping()`~~ → semua command diberi guard.
+- ~~Install manual banyak langkah~~ → `php artisan app:install [--demo]`.
+
 ## 1. BLOCKED — butuh kredensial / layanan eksternal
 
 | # | Item | Dampak | Jalan keluar |
@@ -35,7 +51,7 @@ di sini, bukan diklaim lulus.
 | B2 | Verifikasi signature webhook billing | Sama seperti B1 | Sama |
 | B3 | Kirim email nyata (invoice, reminder, reset) | `MAIL_MAILER=log` default; tidak ada pengiriman nyata teruji | SMTP prod + uji kirim + verifikasi antrean |
 | B4 | WhatsApp / QRIS / AI provider / OAuth real | Alur kode ada, tidak ada kredensial untuk uji end-to-end | Kredensial sandbox provider |
-| B5 | Browser E2E (Playwright) + visual regression per viewport | Tidak dijalankan; tidak ada console-error proof | Jalankan di workstation dengan browser |
+| B5 | Install PWA + Web Push di device nyata (Android/iOS) | Logika teruji otomatis; perilaku OS/izin belum | Rekam uji di device, simpan bukti |
 
 ## 2. Keputusan arsitektur yang disengaja (deviasi dari misi)
 
@@ -55,6 +71,6 @@ di sini, bukan diklaim lulus.
 - **R5** Tanpa SoftDeletes: hapus workspace/invoice permanen. Client ber-invoice tidak bisa dihapus (guard ramah).
 - **R6** `lang/id.json` punya kunci duplikat (`Payments`/`payments`) — PHP toleran (last-wins), parser JSON ketat gagal. Bersihkan saat sentuh file itu.
 - **R7** Scheduler tanpa `withoutOverlapping()`; queue/DB-cache butuh worker + cron + pruning di prod.
-- **R8** Storage symlink di repo dev rusak (typo path) — jalankan `php artisan storage:link` di server.
-- **R9** PWA: belum ada uji installability di device nyata; start_url `/`; transaksi offline tidak didukung (by design).
-- **R10** Tidak ada rate-limit khusus login/API di luar default throttle — aktifkan sebelum expose publik.
+- **R8** Storage symlink dev rusak (typo path) — sudah diperbaiki 2026-11-29; server tetap wajib `php artisan storage:link`.
+- **R9** PWA: `start_url` sudah `/dashboard`, Web Push aktif, tetapi installability + notifikasi di device nyata tetap belum diuji (B5). Transaksi offline tidak didukung (by design).
+- **R10** Rate limit: login punya lockout 5x; route push punya limiter sendiri. Webhook belum di-throttle (burst provider) dan API tenant mengandalkan throttle default — tinjau sebelum traffic tinggi.

@@ -41,3 +41,9 @@ storage/logs/*.log
 # Playwright E2E artifacts (traces, screenshots on failure, local report)
 test-results/
 tests-e2e/report/
+
+# Never ship archives / DB dumps / source snapshots (leaked APP_KEY in 2026-11)
+*.zip
+*.bundle
+/updatesql/*.sql
+/database/*.sqlite

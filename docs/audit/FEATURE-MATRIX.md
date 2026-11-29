@@ -1,7 +1,7 @@
 # FEATURE MATRIX — Invoecely (sumber kebenaran)
 
-Generated: 2026-10-10. Basis: kode aktual (301 routes, 60 models, 25 migrations,
-~190 Blade views), 47 automated tests (semua hijau), bukan asumsi menu.
+Generated: 2026-10-10. Basis: kode aktual (345 routes, 60 models, 25 migrations,
+~190 Blade views), 213 automated tests (semua hijau), bukan asumsi menu.
 
 Legenda status:
 - **OK** — implemented & verified (ada test/bukti).
@@ -120,7 +120,7 @@ eksplisit). Dibuktikan: `ClientTest::client_is_scoped_to_workspace`,
 
 ## Bukti pengujian (revisi quote-approval 2026-10-10)
 
-- `php artisan test`: **128 passed, 0 failed** (lama 74 + QuoteApproval 50 + FinancialInvariants 4).
+- `php artisan test`: **213 passed, 0 failed** (792 assertions).
 - Playwright nyata: **14/14** (7 skenario × desktop+mobile), nol console error,
   overflow 0, 5 screenshot di `docs/audit/shots/`.
 - UI: Tabler 100% halaman aktif (132 MIGRATED + EXEMPT sah); sidebar 44/44 PASS.
@@ -128,7 +128,7 @@ eksplisit). Dibuktikan: `ClientTest::client_is_scoped_to_workspace`,
 - `node --check sw.js`: OK. `php artisan route:list`: 301.
 - Belum: import-CSV baris-gagal, queue jobs khusus, gateway sandbox (BLOCKED),
   install PWA device nyata (BLOCKED).
-- Browser E2E (Playwright): **belum dijalankan** — tidak tersedia di environment ini.
+- Browser E2E (Playwright): **dijalankan ulang 2026-11-29, 84/84 hijau** setelah reseed `migrate --seed` + `E2eSeeder`.
 - Visual regression per viewport: **belum** — lihat Known Limitations.
 - Cakupan yang belum ada: auth/2FA flows, queue jobs, mail dispatch, plan enforcement
   negatif, import CSV baris-gagal, gateway sandbox (butuh kredensial).

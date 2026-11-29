@@ -21,6 +21,12 @@ jobs:
       - name: Install PHP dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-publish
+
+      - name: Audit dependencies (fails on known advisories)
+        run: composer audit --no-dev
+
       - name: Prepare environment
         run: |
           cp .env.example .env
@@ -43,6 +49,9 @@ jobs:
 
       - name: Install JS dependencies
         run: npm ci --ignore-scripts
+
+      - name: Audit JS dependencies
+        run: npm audit --audit-level=high
 
       - name: Build assets
         run: npm run build

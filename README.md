@@ -21,23 +21,32 @@ Keterbatasan jujur: `docs/audit/KNOWN-LIMITATIONS.md`.
 
 ```bash
 composer install
-cp .env.example .env && php artisan key:generate
-php artisan migrate --seed   # demo hanya di local/dev/testing
+cp .env.example .env
+php artisan app:install --demo   # key, storage link, migrate, seed, VAPID
 npm install && npm run build
 php artisan serve
 ```
 
+Atau manual: `php artisan key:generate && php artisan migrate --seed`.
+
 Login dev (local saja): `superadmin@invocely.test / superadmin123`,
 `demo@invocely.test / password`.
+
+> Keamanan: repo ini pernah membocorkan `APP_KEY` lewat arsip zip (lihat
+> `docs/audit/SECURITY-INCIDENT-2026-11-29.md`). APP_KEY sudah dirotasi,
+> arsip dihapus dari seluruh history, dan dependency bersih dari advisory.
+> Jangan pernah commit `.env`, `*.zip`, dump SQL, atau `vendor/`.
 
 ## Perintah penting
 
 ```bash
-php artisan test                 # 144 tests, sqlite memory (513 assertions)
-npx playwright test --workers=1  # 84 E2E browser serial (server + e2e.sqlite, lihat tests-e2e/)
+php artisan app:install          # installer satu perintah (lihat --help)
+php artisan test                 # 213 tests, sqlite memory (792 assertions)
+npx playwright test --workers=1  # 84 skenario E2E hijau 2026-11-29 (reseed dulu: migrate --seed + E2eSeeder)
 npm run build                    # build aset produksi
+composer audit                   # 0 advisory (gate CI)
 php artisan schedule:run         # scheduler (cron tiap menit di prod)
-php artisan queue:work           # worker antrean
+php artisan queue:work           # worker antrean (wajib untuk email & push)
 php artisan db:backup            # backup (sqlite copy / mysqldump via env password)
 ```
 
