@@ -53,6 +53,7 @@ php artisan db:backup            # backup (sqlite copy / mysqldump via env passw
 ## Dokumen
 
 - `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/PWA.md`, `docs/API.md`
+- `SECURITY.md` — kebijakan pelaporan kerentanan + riwayat disclosure
 - `docs/screenshots/` — tangkapan layar dashboard, invoice, quote, portal, PWA
   (`node scripts/capture-screenshots.mjs` di server yang sudah di-seed)
 - `docs/audit/SCORECARD.md` — skor per fitur + jalan ke 100/100
