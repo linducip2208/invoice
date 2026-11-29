@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ trim($__env->yieldContent('title')) ? $__env->yieldContent('title') . ' — ' : '' }}{{ branding('app_name') }}</title>
-    <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#7c5cf0">
+    <x-tabler.pwa />
     <script>
         try {
             var t = localStorage.getItem('invocely-theme');

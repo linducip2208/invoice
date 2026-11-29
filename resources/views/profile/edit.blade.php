@@ -13,6 +13,7 @@
                     @include('profile.partials.update-password-form')
                 </div>
             </div>
+            @include('profile.partials.push-settings')
             <div class="card mb-3">
                 <div class="card-header"><h3 class="card-title">{{ __('Two-Factor Authentication') }}</h3></div>
                 <div class="card-body">

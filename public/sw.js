@@ -1,4 +1,4 @@
-const CACHE = 'invocely-v2';
+const CACHE = 'invocely-v3';
 const OFFLINE_URL = '/offline.html';
 
 // Only static, versioned, public assets are precached. Never precache '/'

@@ -11,7 +11,7 @@ Invoice + PDF + email, quotation + konversi sekali, payment manual/parsial +
 terjadwal, recurring, e-faktur XML helper, laporan (aging/cashflow/PL/tax),
 accounting export anti formula-injection, bank reconcile, OCR struk,
 langganan + plan limits backend, tim + 2FA + API token + webhook keluar,
-client portal publik, blog + SEO/PSEO, PWA installable, dark mode.
+client portal publik, blog + SEO/PSEO, PWA installable + Web Push, dark mode.
 
 Status per fitur + bukti uji: `docs/audit/FEATURE-MATRIX.md`.
 Skor audit: **93/100, STAGING ONLY** (`docs/audit/FINAL-AUDIT.md`).

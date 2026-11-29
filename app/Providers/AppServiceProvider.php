@@ -40,6 +40,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('public-invoice', fn ($request) => Limit::perMinute(120)->by($routeIp($request)));
         RateLimiter::for('auth-register', fn ($request) => Limit::perMinute(10)->by($routeIp($request)));
         RateLimiter::for('auth-email', fn ($request) => Limit::perMinute(6)->by($routeIp($request)));
+        RateLimiter::for('push-key', fn ($request) => Limit::perMinute(30)->by($routeIp($request)));
+        RateLimiter::for('push-subscribe', fn ($request) => Limit::perMinute(30)->by($routeIp($request)));
 
         // Auto-audit mutations on key models
         Invoice::observe(AuditableObserver::class);
@@ -52,5 +54,8 @@ class AppServiceProvider extends ServiceProvider
 
         // Update client payment behavior stats on payment events
         Payment::observe(PaymentObserver::class);
+
+        // Mirror in-app notifications to installed PWA devices (Web Push)
+        \App\Models\AppNotification::observe(\App\Observers\AppNotificationObserver::class);
     }
 }

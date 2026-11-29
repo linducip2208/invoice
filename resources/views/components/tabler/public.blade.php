@@ -16,8 +16,7 @@
     @endif
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#7c5cf0">
+    <x-tabler.pwa />
     <script>
         try {
             var t = localStorage.getItem('invocely-theme');

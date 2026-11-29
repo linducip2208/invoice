@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ ($title ?? null) ? $title . ' — ' : '' }}{{ __('Platform Admin') }} · {{ branding('app_name') }}</title>
     <meta name="robots" content="noindex, nofollow">
+    <x-tabler.pwa />
     <script>
         try {
             var t = localStorage.getItem('invocely-theme');

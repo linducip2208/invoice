@@ -3,18 +3,18 @@
   "short_name": "Invocely",
   "description": "Invoicing ajaib untuk freelancer & bisnis kecil",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#FFF8FE",
-  "theme_color": "#A78BFA",
+  "theme_color": "#6d4ae0",
   "lang": "id",
   "categories": ["business", "finance", "productivity"],
   "icons": [
     {
       "src": "/favicon.ico",
-      "sizes": "32x32 48x48 64x64",
+      "sizes": "16x16 32x32 48x48",
       "type": "image/x-icon"
     },
     {

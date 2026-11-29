@@ -46,6 +46,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgrammaticSeoController;
 use App\Http\Controllers\PublicInvoiceController;
+use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\RecurringInvoiceController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\WorkspaceController;
@@ -405,6 +406,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Web Push (per user, so it works before a workspace is selected)
+    Route::get('push/key', [PushSubscriptionController::class, 'key'])
+        ->middleware('throttle:push-key')->name('push.key');
+    Route::post('push/subscribe', [PushSubscriptionController::class, 'store'])
+        ->middleware('throttle:push-subscribe')->name('push.subscribe');
+    Route::delete('push/subscribe', [PushSubscriptionController::class, 'destroy'])
+        ->middleware('throttle:push-subscribe')->name('push.unsubscribe');
 });
 
 Route::get('/docs', fn() => view('docs'))->name('docs');

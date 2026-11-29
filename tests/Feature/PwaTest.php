@@ -47,6 +47,47 @@ class PwaTest extends TestCase
     }
 
     #[Test]
+    public function start_url_and_theme_color_are_pinned(): void
+    {
+        $manifest = json_decode(file_get_contents(public_path('manifest.webmanifest')), true);
+
+        // Installed app must open the authenticated app, not the public landing.
+        $this->assertSame('/dashboard', $manifest['start_url']);
+        // Must match the default branding primary used by <x-tabler.pwa />.
+        $this->assertSame('#6d4ae0', $manifest['theme_color']);
+    }
+
+    #[Test]
+    public function favicon_is_a_real_ico_file(): void
+    {
+        $path = public_path('favicon.ico');
+        $this->assertFileExists($path);
+        $bytes = file_get_contents($path);
+
+        $this->assertGreaterThan(1000, strlen($bytes), 'favicon.ico must not be an empty placeholder');
+        $this->assertSame("\x00\x00\x01\x00", substr($bytes, 0, 4), 'favicon.ico must start with an ICO header');
+    }
+
+    #[Test]
+    public function every_web_layout_registers_the_service_worker(): void
+    {
+        foreach (['layout', 'guest', 'public', 'admin-layout'] as $layout) {
+            $path = resource_path("views/components/tabler/{$layout}.blade.php");
+            $this->assertFileExists($path);
+            $this->assertStringContainsString(
+                '<x-tabler.pwa />',
+                file_get_contents($path),
+                "components/tabler/{$layout}.blade.php must include the shared PWA partial"
+            );
+        }
+
+        $partial = file_get_contents(resource_path('views/components/tabler/pwa.blade.php'));
+        $this->assertStringContainsString("serviceWorker.register('/sw.js')", $partial);
+        $this->assertStringContainsString('manifest.webmanifest', $partial);
+        $this->assertStringContainsString('apple-touch-icon', $partial);
+    }
+
+    #[Test]
     public function service_worker_is_safe_and_versioned(): void
     {
         $path = public_path('sw.js');

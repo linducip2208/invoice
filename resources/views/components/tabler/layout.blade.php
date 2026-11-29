@@ -6,11 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ ($title ?? null) ? $title . ' — ' : '' }}{{ branding('app_name') }}</title>
 
-    <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#17133a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Invocely">
+    <x-tabler.pwa />
 
     <script>
         try {
@@ -27,13 +23,6 @@
         }
     </style>
 
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW reg failed', e));
-            });
-        }
-    </script>
     @stack('head')
 </head>
 <body>
@@ -231,6 +220,7 @@
                                 <a class="dropdown-item" href="{{ route('admin.dashboard') }}"><x-ti name="shield-lock" /> {{ __('Platform Admin') }}</a>
                             @endif
                             <a class="dropdown-item" href="{{ route('docs') }}" target="_blank" rel="noopener"><x-ti name="book" /> {{ __('Documentation') }}</a>
+                            <button type="button" class="dropdown-item" data-install-app hidden><x-ti name="download" /> {{ __('Install app') }}</button>
                         </div>
                         <div class="profile-foot">
                             <a href="{{ route('support.index') }}">{{ __('Support') }}</a>

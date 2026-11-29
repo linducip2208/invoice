@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2026-11-29 lanjut — PWA lengkap: install prompt + Web Push
+
+- Partial `<x-tabler.pwa />` dipakai 4 layout (app/guest/public/admin):
+  manifest, theme-color, meta iOS, apple-touch-icon, favicon, registrasi SW
+- `start_url` `/dashboard`, `theme_color` tunggal `#6d4ae0`, favicon ICO asli
+  16/32/48 (sebelumnya 0 byte), SW cache `v3`
+- Tombol "Install aplikasi" (`beforeinstallprompt`) + kartu Notifikasi di
+  Profil untuk opt-in push per perangkat
+- Web Push server: `minishlink/web-push` v11 (RFC 8030/8291/8188/8292),
+  VAPID auto-generate terenkripsi, tabel `push_subscriptions` (kolom
+  `endpoint_hash`/`content_encoding`), job antrean, prune 404/410
+- Notifikasi in-app lama otomatis dicerminkan ke device (observer)
+- 212/212 phpunit (11 test push termasuk enkripsi + delivery via fake PJP),
+  build Vite hijau
+
 ## 2026-10-10 (malam 5) — Landing premium + a11y AA penuh
 
 - Hero navy + kartu invoice melayang, editorial alternating, CTA band;
