@@ -7,7 +7,8 @@
   `two-factor-challenge` menerima TOTP atau recovery code sekali pakai,
   rate limit khusus, dan `route:cache` aman (nama route GET/POST dipisah).
 - 12 test 2FA baru (setup, confirm, challenge, recovery consumed, disable,
-  regenerate) — total **225 test / 839 assertions**.
+  regenerate) dan 6 contract test gateway (payload Midtrans/Xendit, signature
+  Tripay/Duitku, fail-closed) — total **231 test / 859 assertions**.
 - CI: job **E2E Playwright** (migrate + seed + E2eSeeder + server + 84 test),
   `composer validate --strict`, `composer audit`, `npm audit`.
 - Lisensi produk: `LICENSE.md` proprietary + `"license": "proprietary"`.

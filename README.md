@@ -41,7 +41,7 @@ Login dev (local saja): `superadmin@invocely.test / superadmin123`,
 
 ```bash
 php artisan app:install          # installer satu perintah (lihat --help)
-php artisan test                 # 225 tests, sqlite memory (839 assertions)
+php artisan test                 # 231 tests, sqlite memory (859 assertions)
 npx playwright test --workers=1  # 84 skenario E2E hijau 2026-11-29 (reseed dulu: migrate --seed + E2eSeeder)
 npm run build                    # build aset produksi
 composer audit                   # 0 advisory (gate CI)

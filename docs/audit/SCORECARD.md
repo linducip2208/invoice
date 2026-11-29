@@ -27,7 +27,7 @@ Fitur berlabel STUB/beta dikeluarkan dari rata-rata atau ditandai eksplisit.
 | Late fee (lock + recheck) | 85 | kebijakan plafon + test compounding |
 | Credit note | 70 | test invariant + PDF |
 | Recurring invoice | 75 | timezone + retry gagal bayar |
-| **Gateway checkout (8 provider)** | 60 | **sandbox Midtrans/Xendit** + status sync + refund |
+| **Gateway checkout (8 provider)** | 70 | payload/auth/signature teruji offline (6 contract test); sandbox Midtrans/Xendit + status sync + refund belum |
 | Webhook settle + replay guard | 85 | signature provider dengan secret asli |
 | QRIS | 40 | provider QRIS nyata |
 | Bank reconcile | 75 | file mutasi BCA/Mandiri nyata |
@@ -83,8 +83,8 @@ Fitur berlabel STUB/beta dikeluarkan dari rata-rata atau ditandai eksplisit.
 
 | Ukuran | Skor | Catatan |
 |---|---|---|
-| Produk (fitur) | **84/100** | breadth + test kuat; bukti eksternal kosong |
-| Siap jual (packaging) | **82/100** | APP_KEY dirotasi, CVE 0, E2E 84/84; blob lama masih bisa diunduh via SHA lama |
+| Produk (fitur) | **85/100** | breadth + test kuat; bukti eksternal kosong |
+| Siap jual (packaging) | **83/100** | APP_KEY dirotasi, CVE 0, E2E 84/84; blob lama masih bisa diunduh via SHA lama |
 | Audit formal (rubrik lama) | 93/100 | belum dihitung ulang; B1–B5 tetap |
 
 ## Jalan ke 100
