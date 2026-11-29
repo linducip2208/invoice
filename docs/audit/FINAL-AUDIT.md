@@ -51,10 +51,15 @@ temuan baru nihil kritis.
 
 ## Adendum 2026-11-29 — hardening, PWA, 2FA, bukti browser
 
-- **231/231 phpunit** (859 assertions), termasuk 11 test Web Push (enkripsi +
+- **245/245 phpunit** (891 assertions), termasuk 11 test Web Push (enkripsi +
   delivery + prune 410), 12 test 2FA (setup, confirm, challenge,
-  recovery single-use, disable, regenerate), dan 6 contract test gateway
-  (payload, auth header, signature HMAC/SHA, fail-closed via `Http::fake`).
+  recovery single-use, disable, regenerate), 6 contract test gateway
+  (payload, auth header, signature HMAC/SHA, fail-closed via `Http::fake`),
+  8 test API token (auth, scope workspace, revoke, expired, ability, plan)
+  dan 6 test tenant webhook (event mapping, signature HMAC, retry counter).
+- **Fitur yatim disambungkan**: `GET /api/v1/me` + `/api/v1/invoices`
+  (bearer token, scoped workspace) dan outbound tenant webhook
+  (invoice.created/sent/paid/viewed, payment.received, client.created).
 - **84/84 Playwright** (desktop + mobile, `--workers=1`, ±5 menit) setelah DB
   E2E di-reseed (`migrate --seed` + `E2eSeeder`); 0 console error, 0 overflow
   di 11 viewport + 4 lebar zoom.

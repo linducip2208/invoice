@@ -5,7 +5,7 @@
 ```bash
 cp .env.example .env
 php artisan key:generate
-php artisan test            # sqlite :memory:, 231 tests / 859 assertions
+php artisan test            # sqlite :memory:, 245 tests / 891 assertions
 php artisan test --compact
 npm run build               # validasi aset
 composer validate --strict  # validasi manifest
@@ -57,10 +57,11 @@ node scripts/capture-screenshots.mjs   # butuh server 8001 + data demo
 
 ## Cakupan saat ini
 
-231 test. Area terbesar: QuoteApproval 50, WebPush 11, 2FA 12, Pseo 10,
-Webhook 9, Redesign 9, Invoice 8, Blog 8, Payment 5, Import 5,
-PaymentGatewayContract 6, PWA 6, Client 6, Isolation 4, FinancialInvariants 4,
-Workspace 4, Scheduler 4, plus render-smoke semua halaman admin.
+245 test. Area terbesar: QuoteApproval 50, WebPush 11, 2FA 12, Pseo 10,
+Webhook 9, Redesign 9, Invoice 8, Blog 8, ApiToken 8, Client 6, PWA 6,
+PaymentGatewayContract 6, TenantWebhook 6, Payment 5, Import 5,
+Isolation 4, FinancialInvariants 4, Workspace 4, Scheduler 4, plus
+render-smoke semua halaman admin.
 
 Belum tercakup otomatis (butuh kredensial/device): sandbox gateway nyata,
 SMTP nyata, WhatsApp/QRIS/AI, OCR gambar asli, install PWA di device,

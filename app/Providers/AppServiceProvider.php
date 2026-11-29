@@ -43,6 +43,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('push-key', fn ($request) => Limit::perMinute(30)->by($routeIp($request)));
         RateLimiter::for('push-subscribe', fn ($request) => Limit::perMinute(30)->by($routeIp($request)));
         RateLimiter::for('2fa-challenge', fn ($request) => Limit::perMinute(10)->by($routeIp($request)));
+        RateLimiter::for('api-token', fn ($request) => Limit::perMinute(60)->by(
+            $request->bearerToken() ? hash('sha256', $request->bearerToken()) : $request->ip()
+        ));
 
         // Auto-audit mutations on key models
         Invoice::observe(AuditableObserver::class);
@@ -58,5 +61,12 @@ class AppServiceProvider extends ServiceProvider
 
         // Mirror in-app notifications to installed PWA devices (Web Push)
         \App\Models\AppNotification::observe(\App\Observers\AppNotificationObserver::class);
+
+        // Outbound tenant webhooks (invoice/payment/client events)
+        $webhookObserver = \App\Observers\TenantWebhookObserver::class;
+        \App\Models\Invoice::observe($webhookObserver);
+        \App\Models\Payment::observe($webhookObserver);
+        \App\Models\Client::observe($webhookObserver);
+        \App\Models\InvoicePublicView::observe($webhookObserver);
     }
 }

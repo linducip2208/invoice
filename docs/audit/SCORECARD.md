@@ -56,8 +56,8 @@ Fitur berlabel STUB/beta dikeluarkan dari rata-rata atau ditandai eksplisit.
 | **2FA** | 90 | challenge login + recovery single-use sudah diuji; uji UX QR |
 | Team & role | 65 | test matrix role × route |
 | Workspace switch/settings | 75 | test isolasi saat switch |
-| API token | 65 | test revoke + scope + last_used |
-| Tenant webhook keluar | 75 | retry/backoff + signature penerima |
+| API token | 85 | auth bearer + 2 endpoint + ability/plan/expiry test; tambah endpoint tulis (create invoice) |
+| Tenant webhook keluar | 85 | pengirim + HMAC + retry/backoff sudah ada; uji penerima nyata |
 | Audit log | 65 | test isi `changes` + retensi |
 | Custom domain | 50 | verifikasi DNS nyata + test |
 | Approval internal | 65 | test multi-level |
@@ -83,8 +83,8 @@ Fitur berlabel STUB/beta dikeluarkan dari rata-rata atau ditandai eksplisit.
 
 | Ukuran | Skor | Catatan |
 |---|---|---|
-| Produk (fitur) | **85/100** | breadth + test kuat; bukti eksternal kosong |
-| Siap jual (packaging) | **83/100** | APP_KEY dirotasi, CVE 0, E2E 84/84; blob lama masih bisa diunduh via SHA lama |
+| Produk (fitur) | **87/100** | breadth + test kuat; bukti eksternal kosong |
+| Siap jual (packaging) | **84/100** | APP_KEY dirotasi, CVE 0, E2E 84/84; blob lama masih bisa diunduh via SHA lama |
 | Audit formal (rubrik lama) | 93/100 | belum dihitung ulang; B1–B5 tetap |
 
 ## Jalan ke 100

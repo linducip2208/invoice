@@ -41,7 +41,7 @@ Login dev (local saja): `superadmin@invocely.test / superadmin123`,
 
 ```bash
 php artisan app:install          # installer satu perintah (lihat --help)
-php artisan test                 # 231 tests, sqlite memory (859 assertions)
+php artisan test                 # 245 tests, sqlite memory (891 assertions)
 npx playwright test --workers=1  # 84 skenario E2E hijau 2026-11-29 (reseed dulu: migrate --seed + E2eSeeder)
 npm run build                    # build aset produksi
 composer audit                   # 0 advisory (gate CI)
@@ -52,7 +52,7 @@ php artisan db:backup            # backup (sqlite copy / mysqldump via env passw
 
 ## Dokumen
 
-- `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/PWA.md`
+- `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/PWA.md`, `docs/API.md`
 - `docs/screenshots/` — tangkapan layar dashboard, invoice, quote, portal, PWA
   (`node scripts/capture-screenshots.mjs` di server yang sudah di-seed)
 - `docs/audit/SCORECARD.md` — skor per fitur + jalan ke 100/100

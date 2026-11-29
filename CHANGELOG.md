@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-11-29 (lanjutan 2) — API token & tenant webhook disambungkan
+
+- **API token kini berfungsi**: middleware bearer (`api.token`), rute
+  `/api/v1/me` dan `/api/v1/invoices` (scoped ke workspace token), cek
+  plan `api_access`, ability per token, expiry, revoke, `last_used_at`,
+  rate limit 60/menit per token. Sebelumnya token hanya bisa dibuat/hapus.
+- **Tenant webhook kini benar-benar dikirim**: `SendTenantWebhook` (queue,
+  3x retry, HMAC-SHA256 di header `X-Invocely-Signature`), observer untuk
+  invoice.created/sent/paid, payment.received, client.created, invoice.viewed,
+  plus `failure_count`/`last_fired_at`.
+- 14 test baru (8 API, 6 webhook) — total **245 test / 891 assertions**.
+- `docs/API.md` berisi contoh curl + verifikasi signature.
+
 ## 2026-11-29 (lanjutan) — 2FA nyata, CI E2E, lisensi & aset jual
 
 - **2FA kini menantang kode saat login** (sebelumnya hanya bisa diaktifkan):

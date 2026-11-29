@@ -1,7 +1,7 @@
 # FEATURE MATRIX — Invoecely (sumber kebenaran)
 
 Generated: 2026-10-10. Basis: kode aktual (345 routes, 60 models, 25 migrations,
-~190 Blade views), 231 automated tests (semua hijau), bukan asumsi menu.
+~190 Blade views), 245 automated tests (semua hijau), bukan asumsi menu.
 
 Legenda status:
 - **OK** — implemented & verified (ada test/bukti).
@@ -26,9 +26,9 @@ eksplisit). Dibuktikan: `ClientTest::client_is_scoped_to_workspace`,
 | Tanpa workspace → redirect create | (middleware) | auth | EnsureWorkspaceExists | — | OK | WorkspaceTest |
 | Team invite/revoke | `team.*` | auth | TeamController | workspace_invites | OK* | — |
 | 2FA setup/verify/disable | `profile/2fa.*` | auth | Settings\TwoFactorController | user_two_factor_secrets | OK* | view+routes verified |
-| API tokens | `api-tokens.*` | auth+plan | ApiTokenController | workspace_api_tokens | OK* | abort_unless present |
+| API tokens | `api-tokens.*`, `api/v1/*` | auth+plan / bearer | ApiTokenController, ApiController | workspace_api_tokens | OK | ApiTokenTest (8): scope, revoke, expired, ability, plan, last_used |
 | Audit log read-only | `audit-logs.index` | auth+plan | AuditLogController | audit_logs | OK* | — |
-| Tenant webhooks out | `tenant-webhooks.*` | auth+plan | TenantWebhookController | tenant_webhooks | OK* | — |
+| Tenant webhooks out | `tenant-webhooks.*` | auth+plan | TenantWebhookController + SendTenantWebhook | tenant_webhooks | OK | TenantWebhookTest (6): event mapping, HMAC, retry counter |
 | Custom domain | `custom-domain.*` | auth | CustomDomainController | custom_domains | OK* | — |
 
 ## B. Client & product
@@ -120,7 +120,7 @@ eksplisit). Dibuktikan: `ClientTest::client_is_scoped_to_workspace`,
 
 ## Bukti pengujian (revisi quote-approval 2026-10-10)
 
-- `php artisan test`: **231 passed, 0 failed** (859 assertions).
+- `php artisan test`: **245 passed, 0 failed** (891 assertions).
 - Playwright nyata: **14/14** (7 skenario × desktop+mobile), nol console error,
   overflow 0, 5 screenshot di `docs/audit/shots/`.
 - UI: Tabler 100% halaman aktif (132 MIGRATED + EXEMPT sah); sidebar 44/44 PASS.
