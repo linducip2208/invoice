@@ -1,7 +1,7 @@
 # FEATURE MATRIX — Invoecely (sumber kebenaran)
 
 Generated: 2026-10-10. Basis: kode aktual (345 routes, 60 models, 25 migrations,
-~190 Blade views), 245 automated tests (semua hijau), bukan asumsi menu.
+~190 Blade views), 255 automated tests (semua hijau), bukan asumsi menu.
 
 Legenda status:
 - **OK** — implemented & verified (ada test/bukti).
@@ -100,7 +100,7 @@ eksplisit). Dibuktikan: `ClientTest::client_is_scoped_to_workspace`,
 | Recurring CRUD + toggle | `recurring.*` | auth+plan | RecurringInvoiceController + hourly job | recurring_invoices | OK* | scheduler verified |
 | E-Faktur XML generate | `invoices.efaktur.*` | auth | EfakturGenerator | invoice_tax_details | OK | EfakturXmlTest: escaping terverifikasi empiris, filename sanitized, approved tidak regresi |
 | Reports aging/cashflow/pl/tax | `reports.*` | auth | ReportController | invoices/payments | OK* | — |
-| Report subscriptions | `report-subscriptions.*` | auth | ReportSubscriptionController | report_subscriptions | OK* | — |
+| Report subscriptions | `report-subscriptions.*` | auth | ReportSubscriptionController + SendScheduledReport | report_subscriptions | OK | ScheduledReportTest (4) + command `reports:send-scheduled` |
 | Billing subscribe/cancel/resume | `billing.*` | auth | BillingController | subscriptions | OK* | — |
 | Billing webhook idempotent | `webhooks.billing` | publik | BillingWebhookController | subscription_invoices | OK | WebhookTest (1) |
 | Manual payment proof approve/reject | `admin.manual-payments.*` | superadmin | AdminManualPaymentController | subscriptions | OK* | — |
@@ -115,12 +115,12 @@ eksplisit). Dibuktikan: `ClientTest::client_is_scoped_to_workspace`,
 | License pairing wizard | `pair.*` | publik | PairController | lock file | OK* | dev_bypass wajib false di prod |
 | Blog publik + feed + SEO pages | `blog.*`, `seo.*`, pseo | publik | BlogController, ProgrammaticSeoController | blog_posts | OK | BlogTest+PseoTest (17) |
 | Blog admin | `admin.blog.*` | superadmin | Admin\BlogController | blog_posts | OK | BlogTest (8, incl. 403) |
-| Marketplace | `marketplace.index` | auth | static view | — | STUB | transparan "Coming Soon Q3 2026" |
+| Marketplace | — | — | — | — | REMOVED | route/view stub dihapus; tidak ada link di sidebar |
 | Feature scaffolds | `feature.coming` | auth | ComingSoonController | — | STUB | 6 link sidebar, transparan |
 
 ## Bukti pengujian (revisi quote-approval 2026-10-10)
 
-- `php artisan test`: **245 passed, 0 failed** (891 assertions).
+- `php artisan test`: **255 passed, 0 failed** (919 assertions).
 - Playwright nyata: **14/14** (7 skenario × desktop+mobile), nol console error,
   overflow 0, 5 screenshot di `docs/audit/shots/`.
 - UI: Tabler 100% halaman aktif (132 MIGRATED + EXEMPT sah); sidebar 44/44 PASS.

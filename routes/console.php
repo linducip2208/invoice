@@ -20,3 +20,4 @@ Schedule::command('quotes:mark-expired')->hourly()->withoutOverlapping();
 Schedule::command('late-fees:apply')->dailyAt('06:00')->withoutOverlapping();
 Schedule::command('seo:indexnow --pseo')->dailyAt('02:45')->withoutOverlapping();
 Schedule::command('db:backup')->dailyAt('03:30')->withoutOverlapping();
+Schedule::command('reports:send-scheduled')->hourly()->withoutOverlapping();

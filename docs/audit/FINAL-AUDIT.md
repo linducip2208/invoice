@@ -51,15 +51,19 @@ temuan baru nihil kritis.
 
 ## Adendum 2026-11-29 — hardening, PWA, 2FA, bukti browser
 
-- **245/245 phpunit** (891 assertions), termasuk 11 test Web Push (enkripsi +
+- **255/255 phpunit** (919 assertions), termasuk 11 test Web Push (enkripsi +
   delivery + prune 410), 12 test 2FA (setup, confirm, challenge,
   recovery single-use, disable, regenerate), 6 contract test gateway
   (payload, auth header, signature HMAC/SHA, fail-closed via `Http::fake`),
-  8 test API token (auth, scope workspace, revoke, expired, ability, plan)
-  dan 6 test tenant webhook (event mapping, signature HMAC, retry counter).
+  8 test API token (auth, scope workspace, revoke, expired, ability, plan),
+  6 test tenant webhook (event mapping, signature HMAC, retry counter),
+  4 test scheduled report (due selection, email + CSV, reschedule) dan
+  6 test custom domain (CNAME/TXT/error/unique/guest, resolver palsu).
 - **Fitur yatim disambungkan**: `GET /api/v1/me` + `/api/v1/invoices`
-  (bearer token, scoped workspace) dan outbound tenant webhook
-  (invoice.created/sent/paid/viewed, payment.received, client.created).
+  (bearer token, scoped workspace), outbound tenant webhook
+  (invoice.created/sent/paid/viewed, payment.received, client.created),
+  dan **scheduled report** (`reports:send-scheduled` — sebelumnya
+  subscription dibuat tapi tidak pernah dikirim).
 - **84/84 Playwright** (desktop + mobile, `--workers=1`, ±5 menit) setelah DB
   E2E di-reseed (`migrate --seed` + `E2eSeeder`); 0 console error, 0 overflow
   di 11 viewport + 4 lebar zoom.

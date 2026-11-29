@@ -59,7 +59,8 @@ Fitur berlabel STUB/beta dikeluarkan dari rata-rata atau ditandai eksplisit.
 | API token | 85 | auth bearer + 2 endpoint + ability/plan/expiry test; tambah endpoint tulis (create invoice) |
 | Tenant webhook keluar | 85 | pengirim + HMAC + retry/backoff sudah ada; uji penerima nyata |
 | Audit log | 65 | test isi `changes` + retensi |
-| Custom domain | 50 | verifikasi DNS nyata + test |
+| Custom domain | 80 | verifikasi CNAME/TXT teruji (resolver palsu); provisioning SSL & routing host belum |
+| Report subscription terjadwal | 85 | command + job + email CSV + reschedule teruji; kirim SMTP nyata belum |
 | Approval internal | 65 | test multi-level |
 | Invoice layout builder | 60 | test render layout ke PDF |
 | Dashboard widget | 65 | test reorder + permission |
@@ -83,8 +84,8 @@ Fitur berlabel STUB/beta dikeluarkan dari rata-rata atau ditandai eksplisit.
 
 | Ukuran | Skor | Catatan |
 |---|---|---|
-| Produk (fitur) | **87/100** | breadth + test kuat; bukti eksternal kosong |
-| Siap jual (packaging) | **84/100** | APP_KEY dirotasi, CVE 0, E2E 84/84; blob lama masih bisa diunduh via SHA lama |
+| Produk (fitur) | **89/100** | breadth + test kuat; bukti eksternal kosong |
+| Siap jual (packaging) | **85/100** | APP_KEY dirotasi, CVE 0, E2E 84/84; blob lama masih bisa diunduh via SHA lama |
 | Audit formal (rubrik lama) | 93/100 | belum dihitung ulang; B1–B5 tetap |
 
 ## Jalan ke 100
@@ -95,6 +96,7 @@ Fitur berlabel STUB/beta dikeluarkan dari rata-rata atau ditandai eksplisit.
 4. **OCR/WhatsApp/QRIS/AI** — kredensial nyata + test.
 5. **Laporan** — golden-file + rekonsiliasi dengan ekspor akuntansi.
 6. **Ops** — MySQL restore drill, monitoring `/up`, alert gagal bayar, throttle webhook.
+7. **Custom domain produksi** — provisioning SSL otomatis + routing host (middleware domain → workspace).
 7. **Distribusi** — hapus blob lama dari GitHub (repo baru / support), repo private sampai rilis, demo seeder + video.
 
 Estimasi: ±2 minggu kerja fokus, di luar waktu tunggu approval provider.

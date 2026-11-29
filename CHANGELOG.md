@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-11-29 (lanjutan 3) — scheduled report & custom domain
+
+- **Scheduled report kini terkirim**: command `reports:send-scheduled`
+  (harian/jam, `withoutOverlapping`), job `SendScheduledReport` (3x retry)
+  menyusun ringkasan periode + CSV, mengirim lewat `ScheduledReportMail`,
+  lalu menggeser `next_send_at`. Sebelumnya langganan dibuat tapi tidak
+  pernah dikirim.
+- **Custom domain**: verifikasi dipindah ke `DomainVerifier` + `DnsResolver`
+  (implementasi sistem, fake untuk test). CNAME/TXT cocok → `verified`,
+  salah/error → `failed` + alasan, tanpa 500.
+- 10 test baru (4 report, 6 domain) — total **255 test / 919 assertions**.
+
 ## 2026-11-29 (lanjutan 2) — API token & tenant webhook disambungkan
 
 - **API token kini berfungsi**: middleware bearer (`api.token`), rute
