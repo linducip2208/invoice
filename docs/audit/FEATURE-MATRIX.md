@@ -120,7 +120,7 @@ eksplisit). Dibuktikan: `ClientTest::client_is_scoped_to_workspace`,
 
 ## Bukti pengujian (revisi quote-approval 2026-10-10)
 
-- `php artisan test`: **213 passed, 0 failed** (792 assertions).
+- `php artisan test`: **225 passed, 0 failed** (839 assertions).
 - Playwright nyata: **14/14** (7 skenario × desktop+mobile), nol console error,
   overflow 0, 5 screenshot di `docs/audit/shots/`.
 - UI: Tabler 100% halaman aktif (132 MIGRATED + EXEMPT sah); sidebar 44/44 PASS.

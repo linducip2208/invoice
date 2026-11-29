@@ -26,6 +26,24 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
+        $user = $request->user();
+
+        // 2FA gate: never keep the password step authenticated. The pending
+        // user id lives in the session until the TOTP/recovery step passes.
+        if ($user && $user->two_factor_enabled && $user->twoFactorSecret?->enabled_at) {
+            $remember = $request->boolean('remember');
+
+            Auth::guard('web')->logout();
+
+            $request->session()->regenerate();
+            $request->session()->put([
+                '2fa.user_id' => $user->id,
+                '2fa.remember' => $remember,
+            ]);
+
+            return redirect()->route('two-factor.challenge');
+        }
+
         $request->session()->regenerate();
 
         $user = $request->user();

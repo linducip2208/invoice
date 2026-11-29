@@ -49,12 +49,30 @@ Axe WCAG 2A/2AA serius-nol (8/8); screen-reader manusia + PWA device nyata
 + sandbox gateway tetap manual/blocked — skor tidak berubah (93):
 temuan baru nihil kritis.
 
-## Adendum 2026-11-29 � hardening, PWA, bukti browser
+## Adendum 2026-11-29 — hardening, PWA, 2FA, bukti browser
 
-- **213/213 phpunit** (792 assertions), termasuk 11 test Web Push (enkripsi + delivery + prune 410).
-- **84/84 Playwright** (desktop + mobile, --workers=1, 5,3 menit) setelah DB E2E di-reseed (migrate --seed + E2eSeeder); 0 console error, 0 overflow di 11 viewport + 4 lebar zoom.
-- **composer audit: 0 advisory** (semula 63 advisory di 13 paket, termasuk critical CVE-2026-114509 / TokenGuard bypass). Stack: Laravel 13.44.1, Guzzle 7.17, CommonMark 2.10, dompdf 3.1.6, phpseclib 3.0.58.
-- **Insiden APP_KEY** (bocor lewat invocely.zip di repo publik): key dirotasi, arsip + dump SQL dihapus dari 50 commit, repo 58 MB -> 4,6 MB. Bukti: SECURITY-INCIDENT-2026-11-29.md.
-- PWA: start_url /dashboard, 	heme_color tunggal, favicon ICO asli, Web Push end-to-end, SW v3.
-- Pemasangan satu perintah (php artisan app:install), scheduler withoutOverlapping(), symlink storage rusak diperbaiki.
-- Gate yang tetap BLOCKED: B1/B2 signature gateway sandbox, B3 SMTP nyata, B4 WhatsApp/QRIS/AI, B5 install di device nyata. Skor formal tetap 93 (rubrik lama) sampai bukti eksternal itu ada.
+- **225/225 phpunit** (839 assertions), termasuk 11 test Web Push (enkripsi +
+  delivery + prune 410) dan 12 test 2FA (setup, confirm, challenge,
+  recovery single-use, disable, regenerate).
+- **84/84 Playwright** (desktop + mobile, `--workers=1`, ±5 menit) setelah DB
+  E2E di-reseed (`migrate --seed` + `E2eSeeder`); 0 console error, 0 overflow
+  di 11 viewport + 4 lebar zoom.
+- **2FA kini nyata**: login dengan `two_factor_enabled` langsung logout dan
+  memaksa `two-factor-challenge` (TOTP atau recovery code sekali pakai).
+  Sebelumnya 2FA hanya bisa diaktifkan tanpa menantang login.
+- **composer audit: 0 advisory** (semula 63 advisory di 13 paket, termasuk
+  critical CVE-2026-114509 / TokenGuard bypass). Stack: Laravel 13.44.1,
+  Guzzle 7.17, CommonMark 2.10, dompdf 3.1.6, phpseclib 3.0.58.
+- **Insiden APP_KEY** (bocor lewat `invocely.zip` di repo publik): key
+  dirotasi, arsip + dump SQL dihapus dari 50 commit, repo 58 MB → 4,6 MB.
+  Bukti: `SECURITY-INCIDENT-2026-11-29.md`.
+- PWA: `start_url` `/dashboard`, `theme_color` tunggal, favicon ICO asli,
+  Web Push end-to-end, SW v3.
+- Pemasangan satu perintah (`php artisan app:install`), scheduler
+  `withoutOverlapping()`, symlink storage rusak diperbaiki.
+- CI menambah gate `composer validate --strict`, `composer audit`,
+  `npm audit`, dan job E2E Playwright.
+- Gate yang tetap BLOCKED: B1/B2 signature gateway sandbox, B3 SMTP nyata,
+  B4 WhatsApp/QRIS/AI, B5 install di device nyata. Skor formal tetap 93
+  (rubrik lama) sampai bukti eksternal itu ada; skor per fitur ada di
+  `SCORECARD.md`.

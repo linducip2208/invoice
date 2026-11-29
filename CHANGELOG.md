@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2026-11-29 (lanjutan) — 2FA nyata, CI E2E, lisensi & aset jual
+
+- **2FA kini menantang kode saat login** (sebelumnya hanya bisa diaktifkan):
+  langkah password langsung logout + sesi pending, halaman
+  `two-factor-challenge` menerima TOTP atau recovery code sekali pakai,
+  rate limit khusus, dan `route:cache` aman (nama route GET/POST dipisah).
+- 12 test 2FA baru (setup, confirm, challenge, recovery consumed, disable,
+  regenerate) — total **225 test / 839 assertions**.
+- CI: job **E2E Playwright** (migrate + seed + E2eSeeder + server + 84 test),
+  `composer validate --strict`, `composer audit`, `npm audit`.
+- Lisensi produk: `LICENSE.md` proprietary + `"license": "proprietary"`.
+- Aset jual: `docs/screenshots/` (11 gambar, desktop + mobile) via
+  `scripts/capture-screenshots.mjs`; `docs/audit/SCORECARD.md` (skor per fitur).
+- Verifikasi ulang: 84/84 Playwright (5,5 menit), composer audit 0, npm audit 0.
+
 ## 2026-11-29 lanjut — PWA lengkap: install prompt + Web Push
 
 - Partial `<x-tabler.pwa />` dipakai 4 layout (app/guest/public/admin):
